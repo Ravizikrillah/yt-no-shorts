@@ -4,7 +4,8 @@
   "version": "1.0",
   "description": "Block and hide YouTube Shorts completely",
   "permissions": [
-    "webNavigation"
+    "webNavigation",
+    "storage"
   ],
   "host_permissions": [
     "*://www.youtube.com/*"
