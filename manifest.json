@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "No YouTube Shorts",
+  "version": "1.0",
+  "description": "Block and hide YouTube Shorts completely",
+  "permissions": [
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "*://www.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "no_short.png",
+    "48": "no_short.png",
+    "128": "no_short.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_end"
+    }
+  ]
+}
