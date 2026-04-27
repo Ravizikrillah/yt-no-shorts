@@ -49,6 +49,15 @@ const SHORTS_CSS = `
     ytd-shorts-lockup-view-model {
         display: none !important;
     }
+
+    /* Shorts section di homepage (termasuk header "Shorts" dan icon-nya) */
+    ytd-rich-section-renderer:has(ytd-reel-shelf-renderer),
+    ytd-rich-section-renderer:has(grid-shelf-view-model),
+    ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model),
+    ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model-v2),
+    ytd-rich-section-renderer:has([is-shorts]) {
+        display: none !important;
+    }
 `;
 
 // === Toggle Button UI ===
@@ -211,9 +220,17 @@ function disableBlocking() {
 function removeShorts() {
     if (!isEnabled) return;
 
-    // 1. Hapus section Shorts di homepage
+    // 1. Hapus section Shorts di homepage (termasuk header dan icon)
     document.querySelectorAll("ytd-rich-section-renderer").forEach(el => {
-        if (el.querySelector("ytd-reel-shelf-renderer, grid-shelf-view-model")) {
+        // Cek berdasarkan child element Shorts
+        const hasShortChild = el.querySelector(
+            "ytd-reel-shelf-renderer, grid-shelf-view-model, ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2, [is-shorts]"
+        );
+        // Cek berdasarkan title "Shorts" (untuk kasus child sudah di-remove tapi header masih ada)
+        const titleEl = el.querySelector("#title-text, .title-text, span#title");
+        const hasShortTitle = titleEl && titleEl.textContent?.trim().toLowerCase() === "shorts";
+
+        if (hasShortChild || hasShortTitle) {
             el.remove();
         }
     });
