@@ -1,0 +1,18 @@
+{
+  "name": "yt-no-shorts",
+  "version": "1.0.0",
+  "description": "Chrome Extension (Manifest V3) to block and hide YouTube Shorts automatically",
+  "main": "background.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "chrome-extension",
+    "youtube",
+    "youtube-shorts",
+    "blocker",
+    "manifest-v3"
+  ],
+  "author": "Ravizikrillah",
+  "license": "MIT"
+}
